@@ -1,0 +1,141 @@
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+main {
+  height: 100%;
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+main .left,
+main .right {
+  height: 100%;
+  flex-basis: 50%;
+  border-radius: 0.7rem;
+}
+
+main .left {
+  background-color: #000000;
+  position: relative;
+}
+
+.left .code {
+  height: 100%;
+  width: 100%;
+  border-radius: 0.7rem;
+  background-color: #0c0c0c;
+  overflow: auto;
+  white-space: pre;
+  /* overflow: auto;
+  -webkit-overflow-scrolling: touch;  */
+}
+
+.left .code,
+.code pre,
+.code pre code {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  border-radius: 0.7rem;
+  background-color: #0c0c0c;
+  overflow: auto;
+  white-space: pre;
+  min-width: 100%;
+  display: inline-block;
+}
+
+main .left .review{
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background: linear-gradient(135deg, #6a5acd, #00bfff);
+  color: white;
+  padding: 0.5rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.7rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+main .right {
+  background-color: #343434;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  overflow: auto;
+}
+
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+  }
+
+  main .left,
+  main .right {
+    flex-basis: auto;
+    width: 100%;
+    height: 50%; 
+  }
+
+  .left .code {
+    min-height: 200px;
+  }
+}
+
+
+
+/* Container stays flexible */
+.heading-container {
+  width: 100%;
+  text-align: center;
+}
+
+/* Main h1 styling */
+.heading-container h1 {
+  font-size: clamp(1.8rem, 5vw, 3.5rem); /* scales from mobile → desktop */
+  font-weight: 700;
+  color: #00bfff; /* slate-800 */
+  margin: 1rem 0;
+  line-height: 1.2;
+  position: relative;
+}
+
+/* Decorative underline */
+.heading-container h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #6366f1; /* indigo-500 accent */
+  margin: 0.5rem auto 0;
+  border-radius: 2px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .heading-container h1::after {
+    width: 40px;
+    height: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heading-container h1 {
+    font-size: 1.6rem;
+  }
+}
+
